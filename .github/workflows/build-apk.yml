@@ -16,7 +16,7 @@ jobs:
           gradle-version: '8.7'
       - name: Descargar el proyecto
         run: |
-          curl -L "https://muse.ai/files/824042114126381/1176531338170604/59fdfrunbn3rqmf2gbzm6j17/calculadora-widget.zip" -o proyecto.zip
+          curl -L "https://muse.ai/files/824042114126381/31656511013969538/gvqewtbym70git1bjvt02s1p/calculadora-widget-v2.zip" -o proyecto.zip
           unzip proyecto.zip
       - name: Compilar APK
         working-directory: calculadora-widget
