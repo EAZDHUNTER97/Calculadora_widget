@@ -1,0 +1,29 @@
+name: Build APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.7'
+      - name: Descargar el proyecto
+        run: |
+          curl -L "https://muse.ai/files/824042114126381/1176531338170604/59fdfrunbn3rqmf2gbzm6j17/calculadora-widget.zip" -o proyecto.zip
+          unzip proyecto.zip
+      - name: Compilar APK
+        working-directory: calculadora-widget
+        run: gradle assembleDebug
+      - name: Subir APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: calculadora-widget-apk
+          path: calculadora-widget/app/build/outputs/apk/debug/app-debug.apk
